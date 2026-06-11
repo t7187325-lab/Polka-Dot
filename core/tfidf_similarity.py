@@ -70,28 +70,43 @@ def run_tfidf_analysis(students_answers, student_ids, teacher_answer, points):
     return similarity_df, scores_df, red_flags
 
 
+
+
 if __name__ == "__main__":
     import pandas as pd
 
     students_df = pd.read_csv("../data/student_answers.csv")
     teacher_df = pd.read_csv("../data/solutions.csv")
 
-    # שאלה 1 בלבד לדוגמה
-    question_id = 1
-    q_students = students_df[students_df["QuestionID"] == question_id]
+    all_scores = []
+    all_red_flags = []
+    all_similarity_dfs = {}
 
-    students_answers = q_students["Answer"].tolist()
-    student_ids = q_students["StudentID"].astype(str).tolist()
-    teacher_answer = teacher_df[teacher_df["QuestionID"] == question_id]["CorrectAnswer"].values[0]
-    points = teacher_df[teacher_df["QuestionID"] == question_id]["Points"].values[0]
+    for question_id in teacher_df["QuestionID"].unique():
+        q_students = students_df[students_df["QuestionID"] == question_id]
+        students_answers = q_students["Answer"].tolist()
+        student_ids = q_students["StudentID"].astype(str).tolist()
+        teacher_answer = teacher_df[teacher_df["QuestionID"] == question_id]["CorrectAnswer"].values[0]
+        points = teacher_df[teacher_df["QuestionID"] == question_id]["Points"].values[0]
 
-    similarity_df, scores_df, red_flags = run_tfidf_analysis(
-        students_answers, student_ids, teacher_answer, points
-    )
+        similarity_df, scores_df, red_flags = run_tfidf_analysis(
+            students_answers, student_ids, teacher_answer, points
+        )
 
-    print("=== מטריצת דמיון ===")
-    print(similarity_df)
-    print("\n=== ציונים משוערים ===")
-    print(scores_df)
-    print("\n=== דגלים אדומים ===")
-    print(red_flags)
+        scores_df["QuestionID"] = question_id
+        red_flags["QuestionID"] = question_id
+
+        all_scores.append(scores_df)
+        all_red_flags.append(red_flags)
+        all_similarity_dfs[f"שאלה {question_id}"] = similarity_df
+
+    final_scores = pd.concat(all_scores, ignore_index=True)
+    final_red_flags = pd.concat(all_red_flags, ignore_index=True)
+
+    with pd.ExcelWriter("../reports/results.xlsx") as writer:
+        final_scores.to_excel(writer, sheet_name="ציונים", index=False)
+        final_red_flags.to_excel(writer, sheet_name="דגלים אדומים", index=False)
+        for question_name, sim_df in all_similarity_dfs.items():
+            sim_df.to_excel(writer, sheet_name=question_name)
+
+    print("הקובץ נשמר בתיקיית reports/results.xlsx")
