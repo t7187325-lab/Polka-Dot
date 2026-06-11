@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vitamins</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/buttons.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body dir="rtl">
+    <header>🍀🌿vitamins☘️🍃</header>
+    <div id="content"></div>
+</body>
+
+<template id="loginTemplate">
+    <div id="loginDiv">
+        <h1>התחברות</h1>
+        <button id="BtnSignUp">הרשמה</button>
+        <input type="text" id="email" placeholder="אימייל" required>
+        <input type="password" id="password" placeholder="סיסמה" required>
+        <button id="loginBTN">התחבר</button>
+    </div>
+</template>
+
+<template id="signUpTemplate">
+    <div id="signUpDiv">
+        <h1>הרשמה</h1>
+        <button id="BtnLogin">התחבר</button>
+        <input type="text" id="newUserName" placeholder="שם משתמש" required>
+        <input type="text" id="newEmail" placeholder="אימייל" required>
+        <input type="password" id="newPassword" placeholder="סיסמה" required>
+        <input type="password" id="confirmPassword" placeholder="אימות סיסמה" required>
+        <button id="signUpBTN">הרשמה</button>
+    </div>
+</template>
+
+<template id="productBody">
+    <h2 id="userWelcome"></h2>
+    <button id="addNewProduct">הוסף מוצר חדש</button>
+    <div id="newProductDiv"></div>
+    <div id="updateDiv"></div>
+    <div id="deleteDiv"></div>
+    <button id="logOut">יציאה</button>
+    <h1>רשימת המוצרים במלאי</h1>
+    <input type="text" id="searchProduct" placeholder="חפש מוצר...">
+    <div id="productsList">
+        <ul id="products"></ul>
+    </div>
+</template>
+
+<template id="newProduct">
+    <div id="newProductForm">
+        <h2>הוסף מוצר</h2>
+        <button id="closeProductForm">X</button>
+        <input list="productOptions" id="productName" type="text" placeholder="שם המוצר">
+        <input type="number" id="productAmount" placeholder="כמות" required>
+        <button id="addProduct">עדכן</button>
+    </div>
+</template>
+
+<template id="updateProduct">
+    <div id="updateProductDiv">
+        <button id="closeUpdateForm">X</button>
+            <input type="number" placeholder="הכנס כמות" id="updateAmount" required>
+            <input type="radio" id="addRadio" name="updateType" value="add">
+            <label for="addRadio">הוסף</label><br>
+            <input type="radio" id="subtractRadio" name="updateType" value="subtract">
+            <label for="subtractRadio">הפחת</label>
+            <button id="updateBTN">עדכן</button>
+    </div>
+</template>
+
+<template id="deleteConfirm">
+    <div id="deleteConfirmDiv">
+        <h3>האם אתה בטוח שברצונך למחוק את המוצר?</h3>
+        <p id="productToDelete"></p>
+        <button id="confirmDelete">כן, מחק</button>
+        <button id="cancelDelete">ביטול</button>
+    </div>
+</template>
+
+<datalist id="productOptions">
+    <option value="ברזל עדין של סולגאר"></option>
+    <option value="פרוביוטיקה  ביו כתית"></option>
+    <option value="מגנזיום כתית"></option>
+    <option value="ברזל אבקה קומפורט"></option>
+    <option value="ברזל ליפוזמין"></option>
+    <option value="ויטמין D נאו 5000"></option>
+    <option value="מולטי ויטמין פרנטל 60 כדו זיילר"></option>
+    <option value="קומפלט די מקסי הלט"></option>
+    <option value="אופטי סייף"></option>
+    <option value="אלטמן B12"></option>
+    <option value="מולטי ויטמין מקסי הלט"></option>
+    <option value="מלאו צו 1 מג קטן- לפני שינה"></option>
+    <option value="משחת הפלאים"></option>
+    <option value="שמן דביר"></option>
+    <option value="מרווה מרושתת"></option>
+    <option value="פרוביוטיקה סופרהב"></option>
+    <option value="פרנטל מקסי הלט"></option>
+</datalist>
+
+<script src="../js/serverClient.js"></script>
+<script src="../js/product.js"></script>
+<script src="../js/DBproduct.js"></script>
+<script src="../js/DBclient.js"></script>
+<script src="../js/network.js"></script>
+<script src="../js/serverProduct.js"></script>
+<script src="../js/FXMLHttps.js"></script>
+<script src="../js/client.js"></script>
+<script src="../js/enter.js"></script>
+<script src="../js/leaves.js"></script>
+<script src="../js/app.js"></script>
+
+
+</html>

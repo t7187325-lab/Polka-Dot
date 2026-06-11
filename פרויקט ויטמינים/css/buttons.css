@@ -1,0 +1,45 @@
+/* כפתור יציאה */
+#logOut {
+    background: linear-gradient(135deg, #dc3545, #ff4757);
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    color: white;
+    border: 2px solid #dc3545;
+}
+
+/* כפתור הוספת מוצר */
+#addNewProduct {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: auto;
+    height: 70px;
+    min-width: 220px;
+    border-radius: 35px;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 100;
+    animation: pulse 2s infinite, bounce 3s ease-in-out infinite;
+    box-shadow: 0 8px 25px var(--hover-shadow);
+    padding: 20px 30px;
+    white-space: nowrap;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 124, 89, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(74, 124, 89, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 124, 89, 0);
+    }
+}
