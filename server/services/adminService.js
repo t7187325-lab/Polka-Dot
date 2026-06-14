@@ -35,15 +35,24 @@ const updateOrderStatus = async (id, status) => {
     const [result] = await db.query("UPDATE orders SET status = ? WHERE id = ?", [status, id]);
     return result.affectedRows;
 }
- 
-const getAllUsers =async ()=>{
-    const [rows]=await db.query("SELECT * FROM users")
+
+const getAllUsers = async () => {
+    const [rows] = await db.query("SELECT * FROM users")
     return rows;
 }
 
-const deleteUser = async(id)=>{
-    const [result]=await db.query("DELETE FROM users WHERE id=?",[id])
+const deleteUser = async (id) => {
+    const [result] = await db.query("DELETE FROM users WHERE id=?", [id])
     return result.affectedRows;
- }
+}
 
-module.exports = {getAllProducts, deleteProduct , createProduct , updateProduct, getAllOrders, updateOrderStatus,getAllUsers, deleteUser};
+module.exports = {
+    getAllProducts,
+    deleteProduct,
+    createProduct,
+    updateProduct,
+    getAllOrders,
+    updateOrderStatus,
+    getAllUsers,
+    deleteUser
+};

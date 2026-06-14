@@ -1,6 +1,6 @@
-const authService=require("../services/authService" );
-const bcrypt = require("bcrypt");
+const authService = require("../services/authService");
 const jwt = require("jsonwebtoken");
+const { validateUser } = require("../models/userValidation");
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -14,18 +14,14 @@ const generateToken = (user) => {
 const register = async (req, res, next) => {
   try {
     const { full_name, email, password } = req.body;
+    validateUser({ full_name, email, password });
     if (await authService.getUserByEmail(email)) {
       throw new Error("Email already exists");
     }
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const user = await authService.createUser({
-      full_name,
-      email,
-      password: hashedPassword,
-    });
-   const token = generateToken(user);
+    const user = await authService.createUser({ full_name, email, password });
+    const token = generateToken(user);
     res.status(201).json({ message: "User created successfully", token });
-    
+
   } catch (error) {
     next(error);
   }
@@ -38,8 +34,7 @@ const login = async (req, res, next) => {
     if (!user) {
       throw new Error("Invalid email or password");
     }
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
+    if (!await authService.verifyPassword(password, user.password)) {
       throw new Error("Invalid email or password");
     }
     const token = generateToken(user);
@@ -49,4 +44,7 @@ const login = async (req, res, next) => {
   }
 }
 
-module.exports = { register, login };
+module.exports = {
+  register,
+  login
+};

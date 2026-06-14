@@ -53,7 +53,7 @@ const getAllOrders = async (req, res, next) => {
   }
 }
 
-const updateOrderStatus= async (req, res, next) => {
+const updateOrderStatus = async (req, res, next) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
@@ -65,25 +65,34 @@ const updateOrderStatus= async (req, res, next) => {
   }
 }
 
-const getAllUsers=async (req,res,next)=>{
+const getAllUsers = async (req, res, next) => {
   try {
-    const users=await adminService.getAllUsers();
+    const users = await adminService.getAllUsers();
     res.json(users);
-  } 
+  }
   catch (err) {
     next(err);
   }
 }
 
-const deleteUser=async (req, res, next)=>{
+const deleteUser = async (req, res, next) => {
   try {
-    const {id}=req.params;
-    const affectedRows=await adminService.deleteUser(id);
-    res.json({affectedRows});
+    const { id } = req.params;
+    const affectedRows = await adminService.deleteUser(id);
+    res.json({ affectedRows });
   }
   catch (err) {
     next(err);
   }
 }
 
-module.exports = { getAllProducts, createProduct, updateProduct, deleteProduct, getAllOrders, updateOrderStatus, getAllUsers, deleteUser };
+module.exports = {
+  getAllProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  getAllOrders,
+  updateOrderStatus,
+  getAllUsers,
+  deleteUser
+};

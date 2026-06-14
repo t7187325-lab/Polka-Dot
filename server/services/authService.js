@@ -1,4 +1,5 @@
 const db = require("../database/mysql");
+const bcrypt = require("bcrypt");
 
 const getUserByEmail = async (email) => {
   const [rows] = await db.query("SELECT * FROM users WHERE email = ?", [email]);
@@ -10,12 +11,22 @@ const getAllUsers = async () => {
   return rows;
 }
 
-const createUser = async (full_name, email, password) => {
+const createUser = async ({ full_name, email, password }) => {
+  const hashedPassword = await bcrypt.hash(password, 10);
   const [result] = await db.query(
     "INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)",
-    [full_name, email, password]
+    [full_name, email, hashedPassword]
   );
-  return result.insertId;
+  return { id: result.insertId, email, role: "user" };
 };
 
-module.exports = { getUserByEmail, getAllUsers, createUser };
+const verifyPassword = async (password, hashedPassword) => {
+  return bcrypt.compare(password, hashedPassword);
+};
+
+module.exports = {
+  getUserByEmail,
+  getAllUsers,
+  createUser,
+  verifyPassword
+};
