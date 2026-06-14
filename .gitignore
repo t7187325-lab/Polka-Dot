@@ -1,12 +1,2 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.venv/
-venv/
+node_modules/
 .env
-.idea/
-.vscode/
-*.xlsx
-*.xls
-~$*
