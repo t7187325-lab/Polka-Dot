@@ -17,7 +17,7 @@ const createUser = async ({ full_name, email, password }) => {
     "INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)",
     [full_name, email, hashedPassword]
   );
-  return { id: result.insertId, email, role: "user" };
+  return { id: result.insertId, email, full_name, role: "user" };
 };
 
 const verifyPassword = async (password, hashedPassword) => {

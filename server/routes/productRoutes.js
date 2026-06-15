@@ -2,9 +2,10 @@ const express = require("express");
 const router = express.Router();
 const productController = require("../controllers/productController");
 
-router.get("/products", productController.getAllProducts);
-router.get("/products/category/:category", productController.getProductsByCategory);
-router.get("/products/price-range/:minPrice/:maxPrice", productController.getProductsByPriceRange);
-router.get("/products/discounted", productController.getDiscountedProducts);
-router.get("/products/:id", productController.getProductById);
+router.get("/", productController.getAllProducts);
+router.get("/category/:category", productController.getProductsByCategory);
+router.get("/price-range/:minPrice/:maxPrice", productController.getProductsByPriceRange);
+router.get("/discounted", productController.getDiscountedProducts);
+router.get("/:id", productController.getProductById);
+
 

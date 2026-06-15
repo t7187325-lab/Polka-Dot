@@ -4,7 +4,7 @@ const { validateUser } = require("../models/userValidation");
 
 const generateToken = (user) => {
   return jwt.sign(
-    { userId: user.id, email: user.email, role: user.role },
+    { userId: user.id, email: user.email, role: user.role, full_name: user.full_name },
     process.env.JWT_SECRET,
     { expiresIn: "3d" }
   );
