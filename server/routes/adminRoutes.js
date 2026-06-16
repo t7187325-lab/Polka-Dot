@@ -13,3 +13,4 @@ router.put("/orders/:id/status", verifyToken, verifyAdmin, adminController.updat
 router.get("/users", verifyToken, verifyAdmin, adminController.getAllUsers);
 router.delete("/users/:id", verifyToken, verifyAdmin, adminController.deleteUser);
 
+module.exports = router;
