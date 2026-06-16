@@ -49,10 +49,20 @@ const getDiscountedProducts = async (req, res, next) => {
     }
 }
 
+const getCategories = async (req, res, next) => {
+    try {
+        const categories = await productService.getCategories();
+        res.json(categories);
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getAllProducts,
     getProductById,
     getProductsByCategory,
     getProductsByPriceRange,
-    getDiscountedProducts
+    getDiscountedProducts,
+    getCategories
 };

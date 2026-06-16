@@ -16,7 +16,13 @@ const getProductsByPriceRange = async (minPrice, maxPrice) => {
 }
 
 const getProductsByCategory = async (category) => {
-    const [rows] = await db.query("SELECT * FROM products WHERE category = ?", [category]);
+    const [rows] = await db.query(
+        `SELECT p.* FROM products p
+        JOIN product_categories pc ON p.id = pc.product_id
+        JOIN categories c ON pc.category_id = c.id
+        WHERE c.name = ?`,
+        [category]
+    );
     return rows;
 }
 
@@ -25,10 +31,16 @@ const getDiscountedProducts = async () => {
     return rows;
 }
 
+const getCategories = async () => {
+    const [rows] = await db.query("SELECT * FROM categories");
+    return rows;
+}
+
 module.exports = {
     getAllProducts,
     getProductById,
     getProductsByCategory,
     getProductsByPriceRange,
-    getDiscountedProducts
+    getDiscountedProducts,
+    getCategories
 };

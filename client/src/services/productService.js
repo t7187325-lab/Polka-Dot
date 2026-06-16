@@ -1,34 +1,31 @@
-const fetch = require('node-fetch');
+const BASE = "/api/products";
 
-const getAllProducts = async () => {
-    const response = await fetch('/api/products');
+export const getAllProducts = async () => {
+    const response = await fetch(BASE);
     return response.json();
 };
 
-const getProductById = async (id) => {
-    const response = await fetch(`/api/products/${id}`);
+export const getProductById = async (id) => {
+    const response = await fetch(`${BASE}/${id}`);
     return response.json();
 };
 
-const getProductsByCategory = async (category) => {
-    const response = await fetch(`/api/products/category/${category}`);
+export const getProductsByCategory = async (category) => {
+    const response = await fetch(`${BASE}/category/${category}`);
     return response.json();
 };
 
-const getProductsByPriceRange = async (min, max) => {
-    const response = await fetch(`/api/products/price?min=${min}&max=${max}`);
+export const getProductsByPriceRange = async (min, max) => {
+    const response = await fetch(`${BASE}/price-range/${min}/${max}`);
     return response.json();
 };
 
-const getDiscountedProducts = async () => {
-    const response = await fetch('/api/products/discounted');
+export const getDiscountedProducts = async () => {
+    const response = await fetch(`${BASE}/discounted`);
     return response.json();
 };
 
-module.exports = {
-    getAllProducts,
-    getProductById,
-    getProductsByCategory,
-    getProductsByPriceRange,
-    getDiscountedProducts
+export const getCategories = async () => {
+    const response = await fetch(`${BASE}/categories`);
+    return response.json();
 };

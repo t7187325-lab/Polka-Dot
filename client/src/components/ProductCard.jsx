@@ -1,6 +1,6 @@
 import {Link} from 'react-router-dom';
 
-function ProductCard({ product }) {
+const ProductCard = ({ product }) => {
     const{id,title, price, discountPercent, image,category} = product;
     const discountedPrice = discountPercent ? (price * (1 - discountPercent / 100)).toFixed(2) : null;
     return (

@@ -6,17 +6,34 @@ const getAllProducts = async () => {
     return rows;
 }
 
-const createProduct = async (title, description, price, category, discount_percent) => {
+const createProduct = async (title, description, price, discount_percent, categories) => {
     const [result] = await db.query(
-        "INSERT INTO products (title,description,price,category,discount_percent) VALUES (?,?,?,?,?)",
-        [title, description, price, category, discount_percent]);
-    return result.insertId;
+        "INSERT INTO products (title,description,price,discount_percent) VALUES (?,?,?,?)",
+        [title, description, price, discount_percent]);
+    const productId = result.insertId;
+
+    for (const category of categories) {
+        await db.query(
+            "INSERT INTO product_categories (product_id, category_id) VALUES (?, ?)",
+            [productId, category]
+        );
+    }
+    return productId;
 }
 
-const updateProduct = async (id, title, description, price, category, discount_percent) => {
+const updateProduct = async (id, title, description, price, discount_percent, categories) => {
     const [result] = await db.query(
-        "UPDATE products SET title = ?, description = ?, price = ?, category = ?, discount_percent = ? WHERE id = ?",
-        [title, description, price, category, discount_percent, id]);
+        "UPDATE products SET title = ?, description = ?, price = ?, discount_percent = ? WHERE id = ?",
+        [title, description, price, discount_percent, id]);
+        
+    await db.query("DELETE FROM product_categories WHERE product_id = ?", [id]);
+
+    for (const categoryId of categories) {
+        await db.query(
+            "INSERT INTO product_categories (product_id, category_id) VALUES (?, ?)",
+            [id, categoryId]
+        );
+    }
     return result.affectedRows;
 }
 

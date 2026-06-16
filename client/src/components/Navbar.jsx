@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import useCart from "../hooks/useCart";
 
-function Navbar() {
+const Navbar = () => {
     const { user, logout } = useAuth();
     const { cartItems } = useCart();
     const navigate = useNavigate();

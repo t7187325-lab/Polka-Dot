@@ -11,8 +11,8 @@ const getAllProducts = async (req, res, next) => {
 
 const createProduct = async (req, res, next) => {
   try {
-    const { title, description, price, category, discount_percent } = req.body;
-    const newProductId = await adminService.createProduct(title, description, price, category, discount_percent);
+    const { title, description, price, discount_percent } = req.body;
+    const newProductId = await adminService.createProduct(title, description, price, discount_percent);
     res.status(201).json({ id: newProductId });
   }
   catch (err) {
@@ -23,8 +23,8 @@ const createProduct = async (req, res, next) => {
 const updateProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { title, description, price, category, discount_percent } = req.body;
-    const affectedRows = await adminService.updateProduct(id, title, description, price, category, discount_percent);
+    const { title, description, price, discount_percent } = req.body;
+    const affectedRows = await adminService.updateProduct(id, title, description, price, discount_percent);
     res.json({ affectedRows });
   }
   catch (err) {
