@@ -3,12 +3,12 @@ import useAuth from "../hooks/useAuth";
 import useCart from "../hooks/useCart";
 
 const Navbar = () => {
-    const { user, logout } = useAuth();
+    const { user, logoutUser } = useAuth();
     const { cartItems } = useCart();
     const navigate = useNavigate();
 
     const handleLogout = () => {
-        logout();
+        logoutUser();
         navigate("/");
     };
 
@@ -32,7 +32,7 @@ const Navbar = () => {
                     {user ? (
                         <>
                             <li className="nav-item">
-                                <Link to="/profile" className="nav-link">
+                                <Link to="/account" className="nav-link">
                                     Profile
                                 </Link>
                             </li>

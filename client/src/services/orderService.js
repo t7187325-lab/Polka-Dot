@@ -1,4 +1,3 @@
-
 const createOrder = async (token, userId, totalPrice, items) => {
   const response = await fetch('/api/orders', {
     method: 'POST',
@@ -6,7 +5,7 @@ const createOrder = async (token, userId, totalPrice, items) => {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify({ userId, totalPrice, items })
+    body: JSON.stringify({ userId, totalPrice, items ,status: 'pending'})
   });
   return response.json();
 };
@@ -20,8 +19,8 @@ const getOrdersByUserId = async (token, userId) => {
   return response.json();
 };
 
-const getOrdersWithItems = async (token) => {
-  const response = await fetch('/api/orders/items', {
+const getOrdersWithItems = async (token, orderId) => {
+  const response = await fetch(`/api/orders/${orderId}/items`, {
     headers: {
       'Authorization': `Bearer ${token}`
     }
@@ -29,7 +28,7 @@ const getOrdersWithItems = async (token) => {
   return response.json();
 };
 
-module.exports = {
+export {
   createOrder,
   getOrdersByUserId,
   getOrdersWithItems

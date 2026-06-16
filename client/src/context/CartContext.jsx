@@ -19,11 +19,11 @@ function CartProvider({ children }) {//הילדים זה הדפים שיכולי
     const addToCart = (product, size, color, quantity = 1) => {
         setCartItems((prev) => {
             const existing = prev.find(
-                (item) => item.productId === product._id && item.size === size && item.color === color
+                (item) => item.productId === product.id && item.size === size && item.color === color
             );
             if (existing) {
                 const updatedItems = [...prev];
-                updatedItems[existing].quantity += quantity;
+                updatedItems[updatedItems.indexOf(existing)].quantity += quantity;
                 return updatedItems;
             } else {
                 return [...prev, { ...product, size, color, quantity }];
