@@ -1,5 +1,5 @@
 const getAllOrders = async () => {
-    const response = await fetch("http://localhost:5000/api/admin/orders", {
+    const response = await fetch("/api/admin/orders", {
         headers: {
             "Authorization": `Bearer ${localStorage.getItem("token")}`
         }
@@ -9,7 +9,7 @@ const getAllOrders = async () => {
 };
 
 const getAllUsers = async () => {
-    const response = await fetch("http://localhost:5000/api/admin/users",{
+    const response = await fetch("/api/admin/users", {
          headers: {
             "Authorization": `Bearer ${localStorage.getItem("token")}`
         }
@@ -22,7 +22,7 @@ const getAllUsers = async () => {
 };
 
 const getAllProducts = async () => {
-    const response = await fetch("http://localhost:5000/api/admin/products",{
+    const response = await fetch("/api/admin/products", {
          headers: {
             "Authorization": `Bearer ${localStorage.getItem("token")}`
         }
@@ -32,7 +32,7 @@ const getAllProducts = async () => {
 }
 
 const createProduct = async (product) => {
-    const response = await fetch("http://localhost:5000/api/admin/products", {
+    const response = await fetch("/api/admin/products", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -47,7 +47,7 @@ const createProduct = async (product) => {
 
 const updateProduct =
     async (id, productData) => {
-        const response = await fetch(`http://localhost:5000/api/admin/products/${id}`, {
+        const response = await fetch(`/api/admin/products/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -61,7 +61,7 @@ const updateProduct =
 
 const deleteProduct =
     async (id) => {
-        const response = await fetch(`http://localhost:5000/api/admin/products/${id}`, {
+        const response = await fetch(`/api/admin/products/${id}`, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
@@ -73,7 +73,7 @@ const deleteProduct =
     }
 
 const updateOrderStatus = async (id, status) => {
-    const response = await fetch(`http://localhost:5000/api/admin/orders/${id}/status`, {
+    const response = await fetch(`/api/admin/orders/${id}/status`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -86,7 +86,7 @@ const updateOrderStatus = async (id, status) => {
 };
 
 const deleteUser = async (id) => {
-    const response = await fetch(`http://localhost:5000/api/admin/users/${id}`, {
+    const response = await fetch(`/api/admin/users/${id}`, {
         method: "DELETE",
         headers: {
             "Authorization": `Bearer ${localStorage.getItem("token")}`
@@ -95,6 +95,41 @@ const deleteUser = async (id) => {
     const data = await response.json();
     return data;
 };
+const addProductImage = async (productId, imageUrl, isMain) => {
+    const response = await fetch(`/api/admin/products/${productId}/images`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
+        body: JSON.stringify({ image_url: imageUrl, is_main: isMain })
+    });
+    return response.json();
+};
+
+const deleteProductImage = async (productId, imageId) => {
+    const response = await fetch(`/api/admin/products/${productId}/images/${imageId}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${localStorage.getItem("token")}` }
+    });
+    return response.json();
+};
+
+const setProductSizes = async (productId, sizes) => {
+    const response = await fetch(`/api/admin/products/${productId}/sizes`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
+        body: JSON.stringify({ sizes })
+    });
+    return response.json();
+};
+
+const setProductColors = async (productId, colors) => {
+    const response = await fetch(`/api/admin/products/${productId}/colors`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
+        body: JSON.stringify({ colors })
+    });
+    return response.json();
+};
+
 export default {
     getAllOrders,
     getAllUsers,
@@ -102,6 +137,10 @@ export default {
     createProduct,
     updateProduct,
     deleteProduct,
+    addProductImage,
+    deleteProductImage,
+    setProductSizes,
+    setProductColors,
     updateOrderStatus,
     deleteUser
 };

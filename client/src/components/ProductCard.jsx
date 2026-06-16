@@ -1,27 +1,28 @@
 import {Link} from 'react-router-dom';
 
 const ProductCard = ({ product }) => {
-    const{id,title, price, discountPercent, image,category} = product;
-    const discountedPrice = discountPercent ? (price * (1 - discountPercent / 100)).toFixed(2) : null;
+    const { id, name, price, discount_percent, images, category } = product;
+    const mainImage = images?.find(img => img.is_main)?.image_url || images?.[0]?.image_url || null;
+    const discountedPrice = discount_percent ? (price * (1 - discount_percent / 100)).toFixed(2) : null;
     return (
         <Link to={`/product/${id}`} className="product-card">
             <div className="product-image">
-                {image ? <img src={image} alt={title} /> : <div className="placeholder">No Image</div>}
-                {discountPercent && (
-                    <span className="discount-badge">{discountPercent}% OFF</span>
+                {mainImage ? <img src={mainImage} alt={name} /> : <div className="placeholder">No Image</div>}
+                {discount_percent > 0 && (
+                    <span className="discount-badge">{discount_percent}% OFF</span>
                 )}
             </div>
             <div className="product-info">
                 <span className="product-category">{category}</span>
-                <h3 className="product-title">{title}</h3>
+                <h3 className="product-title">{name}</h3>
                 <div className="product-price">
                     {discountedPrice ? (
                         <>
-                            <span className="original-price">₪{price.toFixed(2)}</span>
+                            <span className="original-price">₪{parseFloat(price).toFixed(2)}</span>
                             <span className="discounted-price">₪{discountedPrice}</span>
                         </>
                     ) : (
-                        <span className="price">₪{price.toFixed(2)}</span>
+                        <span className="price">₪{parseFloat(price).toFixed(2)}</span>
                     )}
                 </div>
             </div>

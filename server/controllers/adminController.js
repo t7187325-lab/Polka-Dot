@@ -11,8 +11,8 @@ const getAllProducts = async (req, res, next) => {
 
 const createProduct = async (req, res, next) => {
   try {
-    const { title, description, price, discount_percent, categories = [] } = req.body;
-    const newProductId = await adminService.createProduct(title, description, price, discount_percent, categories);
+    const { name, description, price, category, discount_percent } = req.body;
+    const newProductId = await adminService.createProduct(name, description, price, category, discount_percent || 0);
     res.status(201).json({ id: newProductId });
   }
   catch (err) {
@@ -23,8 +23,8 @@ const createProduct = async (req, res, next) => {
 const updateProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { title, description, price, discount_percent, categories = [] } = req.body;
-    const affectedRows = await adminService.updateProduct(id, title, description, price, discount_percent, categories);
+    const { name, description, price, category, discount_percent } = req.body;
+    const affectedRows = await adminService.updateProduct(id, name, description, price, category, discount_percent || 0);
     res.json({ affectedRows });
   }
   catch (err) {
@@ -42,6 +42,41 @@ const deleteProduct = async (req, res, next) => {
     next(err);
   }
 }
+
+const addProductImage = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { image_url, is_main } = req.body;
+    const imageId = await adminService.addProductImage(id, image_url, is_main);
+    res.status(201).json({ id: imageId });
+  } catch (err) { next(err); }
+};
+
+const deleteProductImage = async (req, res, next) => {
+  try {
+    const { imageId } = req.params;
+    const affectedRows = await adminService.deleteProductImage(imageId);
+    res.json({ affectedRows });
+  } catch (err) { next(err); }
+};
+
+const setProductSizes = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { sizes } = req.body;
+    await adminService.setProductSizes(id, sizes);
+    res.json({ success: true });
+  } catch (err) { next(err); }
+};
+
+const setProductColors = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { colors } = req.body;
+    await adminService.setProductColors(id, colors);
+    res.json({ success: true });
+  } catch (err) { next(err); }
+};
 
 const getAllOrders = async (req, res, next) => {
   try {
@@ -91,6 +126,10 @@ module.exports = {
   createProduct,
   updateProduct,
   deleteProduct,
+  addProductImage,
+  deleteProductImage,
+  setProductSizes,
+  setProductColors,
   getAllOrders,
   updateOrderStatus,
   getAllUsers,

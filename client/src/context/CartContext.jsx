@@ -19,7 +19,7 @@ function CartProvider({ children }) {//הילדים זה הדפים שיכולי
     const addToCart = (product, size, color, quantity = 1) => {
         setCartItems((prev) => {
             const existing = prev.find(
-                (item) => item.productId === product.id && item.size === size && item.color === color
+                (item) => item.id === product.id && item.size === size && item.color === color
             );
             if (existing) {
                 const updatedItems = [...prev];
@@ -33,14 +33,14 @@ function CartProvider({ children }) {//הילדים זה הדפים שיכולי
 
     const removeFromCart = (productId, size, color) => {
         setCartItems((prev) =>
-            prev.filter((item) => !(item.productId === productId && item.size === size && item.color === color))
+            prev.filter((item) => !(item.id === productId && item.size === size && item.color === color))
         );
     };
 
     const updateQuantity = (productId, size, color, quantity) => {
         setCartItems((prev) =>
             prev.map((item) =>
-                item.productId === productId && item.size === size && item.color === color
+                item.id === productId && item.size === size && item.color === color
                     ? { ...item, quantity }
                     : item
             )

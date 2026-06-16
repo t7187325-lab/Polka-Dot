@@ -3,8 +3,9 @@ import { createContext, useState, useEffect } from "react";
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);//מאותחל בנל כי לא ידוע עדיין אם יש משתמש מחובר או לא
+  const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     const savedUser = localStorage.getItem("user");
@@ -12,6 +13,7 @@ function AuthProvider({ children }) {
       setToken(savedToken);
       setUser(JSON.parse(savedUser));
     }
+    setLoading(false);
     }, []);
 
     const loginUser = (token, user) => {
@@ -29,7 +31,7 @@ function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, token, loginUser, logoutUser }}>
+        <AuthContext.Provider value={{ user, token, loginUser, logoutUser, loading }}>
             {children}
         </AuthContext.Provider>
     );

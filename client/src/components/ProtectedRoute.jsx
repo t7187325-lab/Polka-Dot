@@ -2,12 +2,19 @@ import {Navigate, Outlet} from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
 const ProtectedRoute = ({ allowedRole }) => {
-    const { user } = useAuth();
+    const { user, loading } = useAuth();
+    if (loading) return null;
     if (!user) {
         return <Navigate to="/login" replace />;
     }
     if (allowedRole && user.role !== allowedRole) {
-        return <Navigate to="/" replace />;
+        return (
+            <div style={{ textAlign: "center", marginTop: "4rem" }}>
+                <h2>אין לך הרשאה לצפות בדף זה</h2>
+                <p>דף זה מיועד למנהלים בלבד.</p>
+                <a href="/">חזרה לדף הבית</a>
+            </div>
+        );
     }
     return <Outlet />;
 };
