@@ -1,28 +1,23 @@
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const BASE = "/api/auth";
 
-const login = async (email, password) => {
-  const response = await fetch(`${API_URL}/auth/login`, {
+export const login = async (email, password) => {
+  const res = await fetch(`${BASE}/login`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   });
-  return response.json();
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message);
+  return data;
 };
 
-const register = async (name, email, password) => {
-  const response = await fetch(`${API_URL}/auth/register`, {
+export const register = async (full_name, email, password) => {
+  const res = await fetch(`${BASE}/register`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ name, email, password }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ full_name, email, password }),
   });
-  return response.json();
-};
-
-module.exports = {
-  login,
-  register
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message);
+  return data;
 };
