@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import useAuth from "../hooks/useAuth";
 import { getOrdersByUserId, getOrdersWithItems } from "../services/orderService";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 
 export default function Account() {
   const { user, token } = useAuth();
@@ -30,7 +28,6 @@ export default function Account() {
 
   return (
     <>
-      <Navbar />
       <main className="account-page">
         <h2>My Account</h2>
         <div className="account-info">
@@ -70,7 +67,6 @@ export default function Account() {
           </div>
         )}
       </main>
-      <Footer />
     </>
   );
 }

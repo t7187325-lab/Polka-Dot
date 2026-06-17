@@ -3,11 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import { getAllProducts, getProductsByCategory, getProductsByPriceRange, getDiscountedProducts } from "../services/productService";
 import FilterSidebar from "../components/FilterSidebar";
 import ProductCard from "../components/ProductCard";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-
 export default function Shop() {
   const [searchParams] = useSearchParams();
+
+
   const [filters, setFilters] = useState({
     category: searchParams.get("category") || "",
     minPrice: "",
@@ -37,7 +36,6 @@ export default function Shop() {
 
   return (
     <>
-      <Navbar />
       <main className="shop-page">
         <FilterSidebar filters={filters} onChange={setFilters} />
         <div className="shop-content">
@@ -54,7 +52,6 @@ export default function Shop() {
           )}
         </div>
       </main>
-      <Footer />
     </>
   );
 }

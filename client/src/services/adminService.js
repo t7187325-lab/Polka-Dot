@@ -1,134 +1,62 @@
-const getAllOrders = async () => {
-    const response = await fetch("/api/admin/orders", {
-        headers: {
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
-        }
-    });
-    const data = await response.json();
-    return data;
-};
+import { safeFetch } from "./errorHandler";
 
-const getAllUsers = async () => {
-    const response = await fetch("/api/admin/users", {
-         headers: {
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
-        }
-    })
-
-    
-    ;
-    const data = await response.json();
-    return data;
-};
-
-const getAllProducts = async () => {
-    const response = await fetch("/api/admin/products", {
-         headers: {
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
-        }
-    });
-    const data = await response.json();
-    return data;
-}
-
-const createProduct = async (product) => {
-    const response = await fetch("/api/admin/products", {
-        method: "POST",
+const fetchWithAuth = (url, options = {}) =>
+    safeFetch(url, {
+        ...options,
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
-        },
-
-        body: JSON.stringify(product)
-    });
-    const data = await response.json();
-    return data;
-}
-
-const updateProduct =
-    async (id, productData) => {
-        const response = await fetch(`/api/admin/products/${id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`
-            },
-            body: JSON.stringify(productData)
-        });
-        const data = await response.json();
-        return data;
-    }
-
-const deleteProduct =
-    async (id) => {
-        const response = await fetch(`/api/admin/products/${id}`, {
-            method: "DELETE",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`
-            },
-        });
-        const data = await response.json();
-        return data;
-    }
-
-const updateOrderStatus = async (id, status) => {
-    const response = await fetch(`/api/admin/orders/${id}/status`, {
-        method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
-        },
-        body: JSON.stringify({ status })
-    });
-    const data = await response.json();
-    return data;
-};
-
-const deleteUser = async (id) => {
-    const response = await fetch(`/api/admin/users/${id}`, {
-        method: "DELETE",
-        headers: {
-            "Authorization": `Bearer ${localStorage.getItem("token")}`
+            "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            ...options.headers
         }
     });
-    const data = await response.json();
-    return data;
-};
-const addProductImage = async (productId, imageUrl, isMain) => {
-    const response = await fetch(`/api/admin/products/${productId}/images`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
-        body: JSON.stringify({ image_url: imageUrl, is_main: isMain })
-    });
-    return response.json();
-};
 
-const deleteProductImage = async (productId, imageId) => {
-    const response = await fetch(`/api/admin/products/${productId}/images/${imageId}`, {
-        method: "DELETE",
-        headers: { "Authorization": `Bearer ${localStorage.getItem("token")}` }
-    });
-    return response.json();
-};
+const getAllOrders = () => fetchWithAuth("/api/admin/orders");
 
-const setProductSizes = async (productId, sizes) => {
-    const response = await fetch(`/api/admin/products/${productId}/sizes`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
-        body: JSON.stringify({ sizes })
-    });
-    return response.json();
-};
+const getAllUsers = () => fetchWithAuth("/api/admin/users");
 
-const setProductColors = async (productId, colors) => {
-    const response = await fetch(`/api/admin/products/${productId}/colors`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}` },
-        body: JSON.stringify({ colors })
-    });
-    return response.json();
-};
+const getAllProducts = () => fetchWithAuth("/api/admin/products");
+
+const createProduct = (product) => fetchWithAuth("/api/admin/products", {
+    method: "POST",
+    body: JSON.stringify(product)
+});
+
+const updateProduct = (id, productData) => fetchWithAuth(`/api/admin/products/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(productData)
+});
+
+const deleteProduct = (id) => fetchWithAuth(`/api/admin/products/${id}`, {
+    method: "DELETE"
+});
+
+const updateOrderStatus = (id, status) => fetchWithAuth(`/api/admin/orders/${id}/status`, {
+    method: "PUT",
+    body: JSON.stringify({ status })
+});
+
+const deleteUser = (id) => fetchWithAuth(`/api/admin/users/${id}`, {
+    method: "DELETE"
+});
+
+const addProductImage = (productId, imageUrl, isMain) => fetchWithAuth(`/api/admin/products/${productId}/images`, {
+    method: "POST",
+    body: JSON.stringify({ image_url: imageUrl, is_main: isMain })
+});
+
+const deleteProductImage = (productId, imageId) => fetchWithAuth(`/api/admin/products/${productId}/images/${imageId}`, {
+    method: "DELETE"
+});
+
+const setProductSizes = (productId, sizes) => fetchWithAuth(`/api/admin/products/${productId}/sizes`, {
+    method: "PUT",
+    body: JSON.stringify({ sizes })
+});
+
+const setProductColors = (productId, colors) => fetchWithAuth(`/api/admin/products/${productId}/colors`, {
+    method: "PUT",
+    body: JSON.stringify({ colors })
+});
 
 export default {
     getAllOrders,

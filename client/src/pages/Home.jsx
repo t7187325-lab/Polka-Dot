@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getDiscountedProducts, getCategories } from "../services/productService";
 import ProductCard from "../components/ProductCard";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 
 export default function Home() {
   const [discounted, setDiscounted] = useState([]);
@@ -16,7 +14,6 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
       <main>
         <section className="hero">
           <h1>Welcome to Polka Dot</h1>
@@ -44,7 +41,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

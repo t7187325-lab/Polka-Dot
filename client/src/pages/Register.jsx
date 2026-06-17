@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register } from "../services/authService";
-import  useAuth  from "../hooks/useAuth";
+import useAuth from "../hooks/useAuth";
+import { getErrorMessage } from "../services/errorHandler";
 
 export default function Register() {
   const [form, setForm] = useState({ full_name: "", email: "", password: "" });
@@ -22,7 +23,7 @@ export default function Register() {
       loginUser(data.token, { id: payload.userId, email: payload.email, role: payload.role, full_name: payload.full_name });
       navigate("/");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }

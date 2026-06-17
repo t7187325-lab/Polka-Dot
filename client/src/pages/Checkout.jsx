@@ -3,8 +3,7 @@ import { useNavigate } from "react-router-dom";
 import useCart from "../hooks/useCart";
 import useAuth from "../hooks/useAuth";
 import { createOrder } from "../services/orderService";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import { getErrorMessage } from "../services/errorHandler";
 
 export default function Checkout() {
   const { cartItems, totalPrice, clearCart } = useCart();
@@ -21,7 +20,7 @@ export default function Checkout() {
       clearCart();
       navigate("/account");
     } catch (err) {
-      setError("Failed to place order. Please try again.");
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -29,7 +28,6 @@ export default function Checkout() {
 
   return (
     <>
-      <Navbar />
       <main className="checkout-page">
         <h2>Checkout</h2>
 
@@ -53,7 +51,6 @@ export default function Checkout() {
           </button>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

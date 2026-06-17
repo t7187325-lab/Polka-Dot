@@ -16,29 +16,44 @@ import Dashboard from "./pages/admin/Dashboard";
 import ManageProducts from "./pages/admin/ManageProducts";
 import ManageOrders from "./pages/admin/ManageOrders";
 import ManageUsers from "./pages/admin/ManageUsers";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:id" element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/account" element={<Account />} />
+          <div className="app-layout">
 
-            <Route element={<ProtectedRoute allowedRole="admin" />}>
-              <Route path="/admin" element={<Dashboard />} />
-              <Route path="/admin/products" element={<ManageProducts />} />
-              <Route path="/admin/orders" element={<ManageOrders />} />
-              <Route path="/admin/users" element={<ManageUsers />} />
-            </Route>
-          </Routes>
+            <Navbar />
+
+            <main className="main-content">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Shop />} />
+                <Route path="/product/:id" element={<ProductDetails />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/account" element={<Account />} />
+                </Route>
+
+                <Route element={<ProtectedRoute allowedRole="admin" />}>
+                  <Route path="/admin" element={<Dashboard />} />
+                  <Route path="/admin/products" element={<ManageProducts />} />
+                  <Route path="/admin/orders" element={<ManageOrders />} />
+                  <Route path="/admin/users" element={<ManageUsers />} />
+                </Route>
+              </Routes>
+            </main>
+
+            <Footer />
+
+          </div>
         </BrowserRouter>
       </CartProvider>
     </AuthProvider>

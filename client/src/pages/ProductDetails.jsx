@@ -4,8 +4,6 @@ import { getProductById } from "../services/productService";
 import ImageGallery from "../components/ImageGallery";
 import SizeSelector from "../components/SizeSelector";
 import ReviewCard from "../components/ReviewCard";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import useCart from "../hooks/useCart";
 
 export default function ProductDetails() {
@@ -21,7 +19,7 @@ export default function ProductDetails() {
     getProductById(id).then(setProduct).catch(console.error);
   }, [id]);
 
-  if (!product) return <><Navbar /><p className="loading">Loading...</p><Footer /></>;
+  if (!product) return <><p className="loading">Loading...</p></>;
 
   const handleAddToCart = () => {
     if (!selectedSize) return setMessage("Please select a size.");
@@ -32,7 +30,6 @@ export default function ProductDetails() {
 
   return (
     <>
-      <Navbar />
       <main className="product-details">
         <ImageGallery images={product.images || (product.image ? [product.image] : [])} title={product.title} />
 
@@ -40,18 +37,26 @@ export default function ProductDetails() {
           <h1>{product.title}</h1>
           <p className="product-description">{product.description}</p>
 
-          <div className="product-price">
-            {product.discount_percent > 0 ? (
-              <>
-                <span className="original-price">₪{product.price.toFixed(2)}</span>
-                <span className="discounted-price">
-                  ₪{(product.price * (1 - product.discount_percent / 100)).toFixed(2)}
-                </span>
-              </>
-            ) : (
-              <span className="price">₪{product.price.toFixed(2)}</span>
-            )}
-          </div>
+         <div className="product-price">
+  {product.discount_percent > 0 ? (
+    <>
+      <span className="original-price">
+        ₪{Number(product.price).toFixed(2)}
+      </span>
+
+      <span className="discounted-price">
+        ₪{(
+          Number(product.price) *
+          (1 - Number(product.discount_percent) / 100)
+        ).toFixed(2)}
+      </span>
+    </>
+  ) : (
+    <span className="price">
+      ₪{Number(product.price).toFixed(2)}
+    </span>
+  )}
+</div>
 
           <SizeSelector selected={selectedSize} onSelect={setSelectedSize} sizes={product.sizes || []} />
 
@@ -101,7 +106,6 @@ export default function ProductDetails() {
         </section>
       )}
 
-      <Footer />
     </>
   );
 }

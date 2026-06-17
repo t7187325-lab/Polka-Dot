@@ -64,15 +64,15 @@ const createOrderWithItems = async (userId, totalPrice, status, items) => {
             await createOrderItem(
                 conn,
                 orderId,
-                item.productId,
+                item.id,
                 item.size,
                 item.color,
                 item.quantity,
-                item.price_at_purchase
+                item.price
             );
             await conn.query(
                 "UPDATE product_sizes SET stock = stock - ? WHERE product_id = ? AND size = ? AND stock >= ?",
-                [item.quantity, item.productId, item.size, item.quantity]
+                [item.quantity, item.id, item.size, item.quantity]
             );
         }
 

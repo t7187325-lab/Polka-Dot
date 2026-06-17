@@ -29,6 +29,12 @@ const Navbar = () => {
                             Shop
                         </Link>
                     </li>
+                    <li className="nav-item">
+                        <Link to="/cart" className="nav-link">
+                            Cart ({cartItems.length})
+                        </Link>
+                    </li>
+
                     {user ? (
                         <>
                             <li className="nav-item">
@@ -36,11 +42,7 @@ const Navbar = () => {
                                     Profile
                                 </Link>
                             </li>
-                            <li className="nav-item">
-                                <Link to="/cart" className="nav-link">
-                                    Cart ({cartItems.length})
-                                </Link>
-                            </li>
+
                             <li className="nav-item">
                                 <button onClick={handleLogout} className="nav-link button-link">
                                     Logout

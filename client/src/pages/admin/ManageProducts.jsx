@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import adminService from "../../services/adminService";
+import BackButton from "../../components/BackButton";
+import "../../index.css";
 
 const CATEGORIES = ["שבת", "יום חול", "בייסיק"];
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"];
 const emptyForm = { name: "", description: "", price: "", category: "שבת", discount_percent: "" };
 
 export default function ManageProducts() {
@@ -15,6 +17,7 @@ export default function ManageProducts() {
     const [sizes, setSizes] = useState([]);
     const [colors, setColors] = useState([]);
     const [newColor, setNewColor] = useState({ color_name: "", color_hex: "" });
+    const [message, setMessage] = useState("");
 
     const fetchProducts = async () => {
         const data = await adminService.getAllProducts();
@@ -23,18 +26,35 @@ export default function ManageProducts() {
 
     useEffect(() => { fetchProducts(); }, []);
 
+    const showMessage = (text) => {
+        setMessage(text);
+
+        setTimeout(() => {
+            setMessage("");
+        }, 3000);
+    };
+
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (editingId) {
-            await adminService.updateProduct(editingId, form);
-        } else {
-            await adminService.createProduct(form);
+
+        try {
+            if (editingId) {
+                await adminService.updateProduct(editingId, form);
+            } else {
+                await adminService.createProduct(form);
+            }
+
+            showMessage("השינויים נשמרו בהצלחה ✅");
+
+            setForm(emptyForm);
+            setEditingId(null);
+            fetchProducts();
+
+        } catch (error) {
+            showMessage("שגיאה בשמירת השינויים ❌");
         }
-        setForm(emptyForm);
-        setEditingId(null);
-        fetchProducts();
     };
 
     const handleEdit = (product) => {
@@ -53,9 +73,12 @@ export default function ManageProducts() {
         await adminService.deleteProduct(id);
         if (selectedProduct?.id === id) setSelectedProduct(null);
         fetchProducts();
+        showMessage("המוצר נמחק בהצלחה ✅");
     };
 
     const handleManage = (product) => {
+            console.log(product.images);
+
         setSelectedProduct(product);
         setSizes(product.sizes?.map(s => ({ size: s.size, stock: s.stock })) || []);
         setColors(product.colors?.map(c => ({ color_name: c.color_name, color_hex: c.color_hex || "" })) || []);
@@ -64,12 +87,13 @@ export default function ManageProducts() {
 
     const handleAddImage = async () => {
         if (!newImageUrl.trim()) return;
-        await adminService.addProductImage(selectedProduct.id, newImageUrl.trim(), newImageMain);
+        await adminService.addProductImage(selectedProduct.id, `/images/${newImageUrl.trim()}`, newImageMain);
         setNewImageUrl("");
         setNewImageMain(false);
         const updated = await adminService.getAllProducts();
         setProducts(updated);
         setSelectedProduct(updated.find(p => p.id === selectedProduct.id));
+        showMessage("התמונה נוספה בהצלחה ✅");
     };
 
     const handleDeleteImage = async (imageId) => {
@@ -77,13 +101,14 @@ export default function ManageProducts() {
         const updated = await adminService.getAllProducts();
         setProducts(updated);
         setSelectedProduct(updated.find(p => p.id === selectedProduct.id));
+        showMessage("התמונה נמחקה בהצלחה ✅");
     };
 
     const handleSaveSizes = async () => {
         const invalid = sizes.find(s => s.stock < 0 || s.stock === "" || isNaN(s.stock));
         if (invalid) return alert(`מלאי לא תקין למידה ${invalid.size}`);
         await adminService.setProductSizes(selectedProduct.id, sizes);
-        alert("מידות נשמרו");
+        showMessage("המידות נשמרו בהצלחה ✅");
     };
 
     const handleSaveColors = async () => {
@@ -92,7 +117,7 @@ export default function ManageProducts() {
         const invalidHex = colors.find(c => c.color_hex && !/^#[0-9A-Fa-f]{6}$/.test(c.color_hex));
         if (invalidHex) return alert(`קוד hex לא תקין: ${invalidHex.color_hex} — פורמט נכון: #RRGGBB`);
         await adminService.setProductColors(selectedProduct.id, colors);
-        alert("צבעים נשמרו");
+        showMessage("הצבעים נשמרו בהצלחה ✅");
     };
 
     const toggleSize = (size) => {
@@ -108,10 +133,20 @@ export default function ManageProducts() {
     };
 
     return (
-        <div>
-            <h1>Manage Products</h1>
+        <div className="admin-page">
 
-            <form onSubmit={handleSubmit}>
+            <div className="admin-header">
+                <h1>Manage Products</h1>
+                <BackButton />
+            </div>
+
+            {message && (
+                <div className="success-message">
+                    {message}
+                </div>
+            )}
+
+            <form className="admin-form" onSubmit={handleSubmit}>
                 <h2>{editingId ? "Edit Product" : "Add Product"}</h2>
                 <input name="name" placeholder="Name" value={form.name} onChange={handleChange} required />
                 <input name="description" placeholder="Description" value={form.description} onChange={handleChange} />
@@ -124,7 +159,7 @@ export default function ManageProducts() {
                 {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(emptyForm); }}>Cancel</button>}
             </form>
 
-            <table>
+            <table className="admin-table">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -144,9 +179,17 @@ export default function ManageProducts() {
                             <td>₪{p.price}</td>
                             <td>{p.discount_percent || "-"}</td>
                             <td>
-                                <button onClick={() => handleEdit(p)}>Edit</button>
-                                <button onClick={() => handleManage(p)}>Manage</button>
-                                <button onClick={() => handleDelete(p.id)}>Delete</button>
+                                <button className="admin-btn" onClick={() => handleEdit(p)}>
+                                    Edit
+                                </button>
+
+                                <button className="admin-btn" onClick={() => handleManage(p)}>
+                                    Manage
+                                </button>
+
+                                <button className="admin-btn delete-btn" onClick={() => handleDelete(p.id)}>
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     ))}
@@ -154,7 +197,7 @@ export default function ManageProducts() {
             </table>
 
             {selectedProduct && (
-                <div style={{ marginTop: "2rem", border: "1px solid #ccc", padding: "1rem" }}>
+                <div className="product-management">
                     <h2>Managing: {selectedProduct.name}</h2>
 
                     <h3>Images</h3>
@@ -211,3 +254,4 @@ export default function ManageProducts() {
         </div>
     );
 }
+

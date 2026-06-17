@@ -2,7 +2,7 @@ import { createContext, useState, useEffect } from "react";
 
 const CartContext = createContext(null);
 
-function CartProvider({ children }) {//הילדים זה הדפים שיכולים לגשת לנתונים של העגלה הם מוגדרים באפ
+function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState(() => {
         try {
             return JSON.parse(localStorage.getItem("cart")) || [];
@@ -19,28 +19,54 @@ function CartProvider({ children }) {//הילדים זה הדפים שיכולי
     const addToCart = (product, size, color, quantity = 1) => {
         setCartItems((prev) => {
             const existing = prev.find(
-                (item) => item.id === product.id && item.size === size && item.color === color
+                (item) =>
+                    item.id === product.id &&
+                    item.size === size &&
+                    item.color === color
             );
+
             if (existing) {
-                const updatedItems = [...prev];
-                updatedItems[updatedItems.indexOf(existing)].quantity += quantity;
-                return updatedItems;
-            } else {
-                return [...prev, { ...product, size, color, quantity }];
+                return prev.map((item) =>
+                    item.id === product.id &&
+                        item.size === size &&
+                        item.color === color
+                        ? { ...item, quantity: item.quantity + quantity }
+                        : item
+                );
             }
+
+            return [
+                ...prev,
+                {
+                    ...product,
+                    product_id: product.id,   // ← חשוב
+                    size,
+                    color,
+                    quantity
+                }
+            ];
         });
     };
 
     const removeFromCart = (productId, size, color) => {
         setCartItems((prev) =>
-            prev.filter((item) => !(item.id === productId && item.size === size && item.color === color))
+            prev.filter(
+                (item) =>
+                    !(
+                        item.product_id === productId &&
+                        item.size === size &&
+                        item.color === color
+                    )
+            )
         );
     };
 
     const updateQuantity = (productId, size, color, quantity) => {
         setCartItems((prev) =>
             prev.map((item) =>
-                item.id === productId && item.size === size && item.color === color
+                item.product_id === productId &&
+                    item.size === size &&
+                    item.color === color
                     ? { ...item, quantity }
                     : item
             )

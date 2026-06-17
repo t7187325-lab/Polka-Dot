@@ -16,6 +16,9 @@ const getOrderById = async (req, res, next) => {
         if (!order) {
             return res.status(404).json({ message: "Order not found" });
         }
+        if (req.user.role !== "admin" && order.user_id !== req.user.userId) {
+            return res.status(403).json({ message: "Access denied" });
+        }
         res.json(order);
     } catch (err) {
         next(err);
@@ -25,6 +28,9 @@ const getOrderById = async (req, res, next) => {
 const getOrdersByUserId = async (req, res, next) => {
     try {
         const { userId } = req.params;
+        if (req.user.role !== "admin" && req.user.userId !== parseInt(userId)) {
+            return res.status(403).json({ message: "Access denied" });
+        }
         const orders = await orderService.getOrdersByUserId(userId);
         res.json(orders);
     } catch (err) {
@@ -72,6 +78,13 @@ const deleteOrder = async (req, res, next) => {
 const getOrderItemsByOrderId = async (req, res, next) => {
     try {
         const { id } = req.params;
+        const order = await orderService.getOrderById(id);
+        if (!order) {
+            return res.status(404).json({ message: "Order not found" });
+        }
+        if (req.user.role !== "admin" && order.user_id !== req.user.userId) {
+            return res.status(403).json({ message: "Access denied" });
+        }
         const orderItems = await orderService.getOrderItemsByOrderId(id);
         res.json(orderItems);
     } catch (err) {
@@ -96,6 +109,9 @@ const getOrderWithItems = async (req, res, next) => {
         const order = await orderService.getOrderWithItems(id);
         if (!order) {
             return res.status(404).json({ message: "Order not found" });
+        }
+        if (req.user.role !== "admin" && order.user_id !== req.user.userId) {
+            return res.status(403).json({ message: "Access denied" });
         }
         res.json(order);
     } catch (err) {

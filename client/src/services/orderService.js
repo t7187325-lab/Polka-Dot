@@ -1,32 +1,23 @@
-const createOrder = async (token, userId, totalPrice, items) => {
-  const response = await fetch('/api/orders', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
-    },
-    body: JSON.stringify({ userId, totalPrice, items ,status: 'pending'})
-  });
-  return response.json();
-};
+import { safeFetch } from "./errorHandler";
 
-const getOrdersByUserId = async (token, userId) => {
-  const response = await fetch(`/api/orders/user/${userId}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
-  return response.json();
-};
+const authHeader = (token) => ({ "Authorization": `Bearer ${token}` });
 
-const getOrdersWithItems = async (token, orderId) => {
-  const response = await fetch(`/api/orders/${orderId}/items`, {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  });
-  return response.json();
-};
+const createOrder = (token, userId, totalPrice, items) =>
+    safeFetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeader(token) },
+        body: JSON.stringify({ userId, totalPrice, items, status: 'pending' })
+    });
+
+const getOrdersByUserId = (token, userId) =>
+    safeFetch(`/api/orders/user/${userId}`, {
+        headers: authHeader(token)
+    });
+
+const getOrdersWithItems = (token, orderId) =>
+    safeFetch(`/api/orders/${orderId}/items`, {
+        headers: authHeader(token)
+    });
 
 export {
   createOrder,

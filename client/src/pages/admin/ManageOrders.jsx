@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import adminService from "../../services/adminService";
+import BackButton from "../../components/BackButton";
 
 const STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
 
@@ -20,9 +21,13 @@ export default function ManageOrders() {
     };
 
     return (
-        <div>
-            <h1>Manage Orders</h1>
-            <table>
+        <div className="admin-page">
+
+            <div className="admin-header">
+                <h1>Manage Orders</h1>
+                <BackButton />
+            </div>
+            <table className="admin-table">
                 <thead>
                     <tr>
                         <th>ID</th>

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
-import  useAuth  from "../hooks/useAuth";
+import useAuth from "../hooks/useAuth";
+import { getErrorMessage } from "../services/errorHandler";
 
 export default function Login() {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -24,7 +25,7 @@ export default function Login() {
       loginUser(data.token, { id: payload.userId, email: payload.email, role: payload.role, full_name: payload.full_name });
       navigate(payload.role === "admin" ? "/admin" : "/");
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }

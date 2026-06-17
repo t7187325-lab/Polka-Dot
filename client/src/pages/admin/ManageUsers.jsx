@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import adminService from "../../services/adminService";
+import BackButton from "../../components/BackButton";
 
 export default function ManageUsers() {
     const [users, setUsers] = useState([]);
@@ -18,9 +19,15 @@ export default function ManageUsers() {
     };
 
     return (
-        <div>
-            <h1>Manage Users</h1>
-            <table>
+        <div className="admin-page">
+
+            <div className="admin-header">
+                <h1>Manage Users</h1>
+                <BackButton />
+            </div>
+
+
+            <table className="admin-table">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -38,7 +45,12 @@ export default function ManageUsers() {
                             <td>{u.email}</td>
                             <td>{u.role}</td>
                             <td>
-                                <button onClick={() => handleDelete(u.id)}>Delete</button>
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => handleDelete(u.id)}
+                                >
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     ))}
