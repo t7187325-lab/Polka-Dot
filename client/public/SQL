@@ -71,9 +71,19 @@ CREATE TABLE order_items (
   FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
-DELETE FROM users WHERE email = 'admin@polkadot.com';
-INSERT INTO users (full_name, email, password, role) 
-VALUES ('Admin', 'admin@polkadot.com', '$2b$10$BU9EfXfFDieG63F5TdZUMu0mVbndHgRhvHtbe6E20GY4qQk6Razp.', 'admin');
 
-DELETE FROM users WHERE email = 'Bret@polkadot.com';
+UPDATE users
+SET 
+password = '$2b$10$3X2W.juBZhlqEtR5Yrc.eeeu7I7LbadanBSBOXRNVYff4OIO4YcQK',
+role = 'admin'
+WHERE email = 'admin@polkadot.com';
 
+SELECT id, full_name, email, role
+FROM users
+WHERE email = 'admin@polkadot.com';
+
+
+USE polka_dot;
+
+DELETE FROM product_images
+WHERE id > 0;
