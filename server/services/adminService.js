@@ -3,6 +3,14 @@ const db = require("../database/mysql");
 
 const getAllProducts = async () => {
     const [rows] = await db.query("SELECT * FROM products");
+    for (const product of rows) {
+        const [images] = await db.query("SELECT * FROM product_images WHERE product_id = ?", [product.id]);
+        const [sizes] = await db.query("SELECT * FROM product_sizes WHERE product_id = ?", [product.id]);
+        const [colors] = await db.query("SELECT * FROM product_colors WHERE product_id = ?", [product.id]);
+        product.images = images;
+        product.sizes = sizes;
+        product.colors = colors;
+    }
     return rows;
 }
 
@@ -25,11 +33,11 @@ const deleteProduct = async (id) => {
     return result.affectedRows;
 };
 
-const addProductImage = async (productId, imageUrl, isMain) => {
+const addProductImage = async (productId, imageUrl, isMain, colorName) => {
     if (isMain) await db.query("UPDATE product_images SET is_main = false WHERE product_id = ?", [productId]);
     const [result] = await db.query(
-        "INSERT INTO product_images (product_id, image_url, is_main) VALUES (?, ?, ?)",
-        [productId, imageUrl, isMain || false]);
+        "INSERT INTO product_images (product_id, image_url, is_main, color_name) VALUES (?, ?, ?, ?)",
+        [productId, imageUrl, isMain || false, colorName || null]);
     return result.insertId;
 };
 
@@ -41,8 +49,8 @@ const deleteProductImage = async (imageId) => {
 const setProductSizes = async (productId, sizes) => {
     await db.query("DELETE FROM product_sizes WHERE product_id = ?", [productId]);
     for (const s of sizes) {
-        await db.query("INSERT INTO product_sizes (product_id, size, stock) VALUES (?, ?, ?)",
-            [productId, s.size, s.stock || 0]);
+        await db.query("INSERT INTO product_sizes (product_id, size, stock, color_name) VALUES (?, ?, ?, ?)",
+            [productId, s.size, s.stock || 0, s.color_name || null]);
     }
 };
 

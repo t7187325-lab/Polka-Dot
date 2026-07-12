@@ -46,8 +46,8 @@ const deleteProduct = async (req, res, next) => {
 const addProductImage = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { image_url, is_main } = req.body;
-    const imageId = await adminService.addProductImage(id, image_url, is_main);
+    const { image_url, is_main, color_name } = req.body;
+    const imageId = await adminService.addProductImage(id, image_url, is_main, color_name);
     res.status(201).json({ id: imageId });
   } catch (err) { next(err); }
 };

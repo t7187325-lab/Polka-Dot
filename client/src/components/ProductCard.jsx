@@ -1,9 +1,15 @@
 import {Link} from 'react-router-dom';
 
+const normalizeImageUrl = (url) => {
+    if (!url) return null;
+    const filename = url.replace(/\\/g, '/').split('/').filter(Boolean).pop();
+    return `/images/${filename}`;
+};
+
 const ProductCard = ({ product }) => {
     const { id, name, price, discount_percent, images, category } = product;
-    const mainImage = images?.find(img => img.is_main)?.image_url || images?.[0]?.image_url || null;
-    const discountedPrice = discount_percent ? (price * (1 - discount_percent / 100)).toFixed(2) : null;
+    const mainImage = normalizeImageUrl(images?.find(img => img.is_main)?.image_url || images?.[0]?.image_url || null);
+    const discountedPrice = discount_percent > 0 ? (price * (1 - discount_percent / 100)).toFixed(2) : null;
     return (
         <Link to={`/product/${id}`} className="product-card">
             <div className="product-image">

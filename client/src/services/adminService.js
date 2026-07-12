@@ -39,9 +39,9 @@ const deleteUser = (id) => fetchWithAuth(`/api/admin/users/${id}`, {
     method: "DELETE"
 });
 
-const addProductImage = (productId, imageUrl, isMain) => fetchWithAuth(`/api/admin/products/${productId}/images`, {
+const addProductImage = (productId, imageUrl, isMain, colorName) => fetchWithAuth(`/api/admin/products/${productId}/images`, {
     method: "POST",
-    body: JSON.stringify({ image_url: imageUrl, is_main: isMain })
+    body: JSON.stringify({ image_url: imageUrl, is_main: isMain, color_name: colorName || null })
 });
 
 const deleteProductImage = (productId, imageId) => fetchWithAuth(`/api/admin/products/${productId}/images/${imageId}`, {

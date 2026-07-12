@@ -21,9 +21,21 @@ export default function ProductDetails() {
 
   if (!product) return <><p className="loading">Loading...</p></>;
 
+  const hasColors = product.colors?.length > 0;
+  const imagesForColor = hasColors && selectedColor
+    ? (product.images?.filter(img => img.color_name === selectedColor) || [])
+    : (product.images || []);
+  const displayImages = imagesForColor.length > 0 ? imagesForColor : (product.images || []);
+  const sizesForColor = hasColors
+    ? (product.sizes?.filter(s => s.color_name === selectedColor) || [])
+    : (product.sizes || []);
+  const selectedSizeData = sizesForColor.find(s => s.size === selectedSize);
+  const maxStock = selectedSizeData?.stock || 0;
+
   const handleAddToCart = () => {
     if (!selectedSize) return setMessage("Please select a size.");
     if (product.colors?.length > 0 && !selectedColor) return setMessage("Please select a color.");
+    if (quantity > maxStock) return setMessage(`Only ${maxStock} items left in stock.`);
     addToCart(product, selectedSize, selectedColor, quantity);
     setMessage("Added to cart!");
   };
@@ -31,10 +43,10 @@ export default function ProductDetails() {
   return (
     <>
       <main className="product-details">
-        <ImageGallery images={product.images || (product.image ? [product.image] : [])} title={product.title} />
+        <ImageGallery images={displayImages} title={product.name} />
 
         <div className="product-info">
-          <h1>{product.title}</h1>
+          <h1>{product.name}</h1>
           <p className="product-description">{product.description}</p>
 
          <div className="product-price">
@@ -58,9 +70,7 @@ export default function ProductDetails() {
   )}
 </div>
 
-          <SizeSelector selected={selectedSize} onSelect={setSelectedSize} sizes={product.sizes || []} />
-
-          {product.colors?.length > 0 && (
+          {hasColors && (
             <div className="color-selector">
               <label>Color</label>
               <div className="color-options">
@@ -69,27 +79,43 @@ export default function ProductDetails() {
                     key={color.color_name}
                     type="button"
                     className={`color-btn ${selectedColor === color.color_name ? "active" : ""}`}
-                    onClick={() => setSelectedColor(color.color_name)}
+                    onClick={() => { setSelectedColor(color.color_name); setSelectedSize(""); setQuantity(1); }}
                     title={color.color_name}
                   >
-                    {color.color_hex
-                      ? <span style={{ background: color.color_hex, width: 24, height: 24, borderRadius: "50%", display: "inline-block", border: "2px solid #ccc" }} />
-                      : color.color_name
-                    }
+                    {color.color_hex && (
+                      <span style={{ background: color.color_hex, width: 20, height: 20, borderRadius: "50%", display: "inline-block", border: "1px solid rgba(0,0,0,0.15)", flexShrink: 0 }} />
+                    )}
+                    <span>{color.color_name}</span>
                   </button>
                 ))}
               </div>
-              {selectedColor && <p>Selected: {selectedColor}</p>}
+              {selectedColor && <p style={{fontSize:"0.8rem",color:"var(--text-light)",marginTop:"0.4rem"}}>{selectedColor}</p>}
             </div>
+          )}
+
+          {(!hasColors || selectedColor) && (
+            <SizeSelector
+              selected={selectedSize}
+              onSelect={(size) => { setSelectedSize(size); setQuantity(1); }}
+              sizes={sizesForColor}
+            />
+          )}
+          {hasColors && !selectedColor && (
+            <p style={{fontSize:"0.85rem",color:"var(--text-light)",marginBottom:"1.5rem"}}>בחר צבע תחילה</p>
           )}
 
           <div className="quantity-selector">
             <label>Quantity</label>
-            <div className="quantity-controls">
-              <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>-</button>
-              <span>{quantity}</span>
-              <button type="button" onClick={() => setQuantity((q) => q + 1)}>+</button>
-            </div>
+            {!selectedSize ? (
+              <p style={{ fontSize: "0.85rem", color: "var(--text-light)" }}>Select a size first</p>
+            ) : (
+              <div className="quantity-controls">
+                <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>-</button>
+                <span>{quantity}</span>
+                <button type="button" onClick={() => setQuantity((q) => Math.min(maxStock, q + 1))}>+</button>
+              </div>
+            )}
+            {selectedSize && <p style={{ fontSize: "0.75rem", color: "var(--text-light)", marginTop: "0.3rem" }}>{maxStock} in stock</p>}
           </div>
 
           <button className="btn-primary" onClick={handleAddToCart}>Add to Cart</button>

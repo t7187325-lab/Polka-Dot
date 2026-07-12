@@ -28,16 +28,28 @@ const getProductById = async (id) => {
 
 const getProductsByPriceRange = async (minPrice, maxPrice) => {
     const [rows] = await db.query("SELECT * FROM products WHERE price BETWEEN ? AND ?", [minPrice, maxPrice]);
+    for (const product of rows) {
+        const [images] = await db.query("SELECT * FROM product_images WHERE product_id = ?", [product.id]);
+        product.images = images;
+    }
     return rows;
 }
 
 const getProductsByCategory = async (category) => {
     const [rows] = await db.query("SELECT * FROM products WHERE category = ?", [category]);
+    for (const product of rows) {
+        const [images] = await db.query("SELECT * FROM product_images WHERE product_id = ?", [product.id]);
+        product.images = images;
+    }
     return rows;
 }
 
 const getDiscountedProducts = async () => {
     const [rows] = await db.query("SELECT * FROM products WHERE discount_percent > 0");
+    for (const product of rows) {
+        const [images] = await db.query("SELECT * FROM product_images WHERE product_id = ?", [product.id]);
+        product.images = images;
+    }
     return rows;
 }
 

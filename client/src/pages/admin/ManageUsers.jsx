@@ -1,61 +1,48 @@
 import { useState, useEffect } from "react";
 import adminService from "../../services/adminService";
-import BackButton from "../../components/BackButton";
 
 export default function ManageUsers() {
     const [users, setUsers] = useState([]);
 
     useEffect(() => {
-        const fetchUsers = async () => {
-            const data = await adminService.getAllUsers();
-            setUsers(data);
-        };
-        fetchUsers();
+        adminService.getAllUsers().then(setUsers).catch(console.error);
     }, []);
 
     const handleDelete = async (id) => {
+        if (!window.confirm("למחוק משתמש זה?")) return;
         await adminService.deleteUser(id);
-        setUsers(users.filter((u) => u.id !== id));
+        setUsers(users.filter(u => u.id !== id));
     };
 
     return (
         <div className="admin-page">
-
-            <div className="admin-header">
-                <h1>Manage Users</h1>
-                <BackButton />
-            </div>
-
-
-            <table className="admin-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Full Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {users.map((u) => (
-                        <tr key={u.id}>
-                            <td>{u.id}</td>
-                            <td>{u.full_name}</td>
-                            <td>{u.email}</td>
-                            <td>{u.role}</td>
-                            <td>
-                                <button
-                                    className="delete-btn"
-                                    onClick={() => handleDelete(u.id)}
-                                >
-                                    Delete
-                                </button>
-                            </td>
+            <h1 className="admin-title">Manage Users</h1>
+            <div className="admin-table-card">
+                <table className="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {users.map(u => (
+                            <tr key={u.id}>
+                                <td>{u.full_name}</td>
+                                <td>{u.email}</td>
+                                <td><span className={`admin-role-badge ${u.role}`}>{u.role}</span></td>
+                                <td>
+                                    {u.role !== "admin" && (
+                                        <button className="admin-btn-sm admin-btn-danger" onClick={() => handleDelete(u.id)}>Delete</button>
+                                    )}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }
