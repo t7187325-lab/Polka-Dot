@@ -1,5 +1,6 @@
 {
-  "name": "client",
+  "name": "polka-dot-client",
+  "description": "Polka Dot fashion store - React client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
